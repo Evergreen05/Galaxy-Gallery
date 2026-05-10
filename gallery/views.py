@@ -403,12 +403,15 @@ def inbox(request):
                 conversations[other]['unread'] = True
     for msg in sent:
         other = msg.receiver
-        if other not in conversations or msg.created_at > conversations[other]['last_time']:
+        if other not in conversations:
             conversations[other] = {
                 'last_msg': msg.content,
                 'last_time': msg.created_at,
                 'unread': False,
             }
+        elif msg.created_at > conversations[other]['last_time']:
+            conversations[other]['last_msg'] = msg.content
+            conversations[other]['last_time'] = msg.created_at
 
     conv_list = sorted(
         [{'user': k, **v} for k, v in conversations.items()],

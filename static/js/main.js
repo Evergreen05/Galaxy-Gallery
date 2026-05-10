@@ -492,13 +492,15 @@ function initCardReveal() {
     const cards = document.querySelectorAll('.image-card, .follow-item, .inbox-item');
     if (!cards.length) return;
 
+    let revealIndex = 0;
     const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry, i) => {
+        entries.forEach((entry) => {
             if (entry.isIntersecting) {
                 setTimeout(() => {
                     entry.target.style.opacity = '1';
                     entry.target.style.transform = 'translateY(0)';
-                }, i * 60);
+                }, revealIndex * 60);
+                revealIndex++;
                 observer.unobserve(entry.target);
             }
         });

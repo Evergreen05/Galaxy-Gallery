@@ -59,27 +59,48 @@
 - 密码: `admin123`
 - ⚠️ 请登录后立即修改密码！
 
+## 本地开发
+
+### 环境要求
+
+- Python 3.9+
+
+### 安装依赖
+
+```bash
+pip install django pillow moviepy
+```
+
+### 数据库迁移
+
+```bash
+python manage.py migrate
+```
+
+### 创建管理员账号
+
+```bash
+python manage.py createsuperuser
+```
+
+### 启动开发服务器
+
+```bash
+py manage.py runserver
+```
+
+浏览器访问 `http://127.0.0.1:8000/`
+
+> Windows 用户如果 `python` 命令不可用，可使用 `py manage.py migrate` 等方式替代。
+
 ## Docker 部署
 
 ```bash
-scp -r melancholy_gallery/ root@your-server:/opt/
+scp -r Galaxy-Gallery/ root@your-server:/opt/
 ssh root@your-server
-cd /opt/melancholy_gallery
+cd /opt/Galaxy-Gallery
 cp .env.example .env
 docker compose up -d --build
-```
-
-## 更新部署
-
-```bash
-# 上传修改的文件到服务器
-scp static/css/style.css root@your-server:/opt/melancholy_gallery/static/css/
-scp static/js/main.js root@your-server:/opt/melancholy_gallery/static/js/
-scp templates/base.html root@your-server:/opt/melancholy_gallery/templates/
-scp gallery/views.py root@your-server:/opt/melancholy_gallery/gallery/
-
-# 重新构建部署
-ssh root@your-server "cd /opt/melancholy_gallery && docker compose up -d --build"
 ```
 
 ## 目录结构
